@@ -1,0 +1,24 @@
+services:
+  router:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      TELEMETRY_FILE: /app/.data/telemetry.jsonl
+    volumes:
+      - router-data:/app/.data
+    restart: unless-stopped
+  ollama:
+    profiles: ["local-models"]
+    image: ollama/ollama:latest
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+volumes:
+  router-data:
+  ollama-data:

@@ -1,0 +1,6 @@
+{
+  "name": "Smart LLM Router for Cost-Efficient AI",
+  "description": "Interactive 3D dashboard and per-turn model router explorer demonstrating cost-aware switching between small and larger local LLMs and MTRouter multi-turn benchmarks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
