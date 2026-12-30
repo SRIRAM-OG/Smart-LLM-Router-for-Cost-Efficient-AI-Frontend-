@@ -1,0 +1,5 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {authorize,parseMessages} from '@/lib/server/security';
+import {routeAndComplete,resolveMode} from '@/lib/server/service';
+export const runtime='nodejs';
+export async function POST(req:NextRequest){const denied=authorize(req);if(denied)return denied;try{const body=await req.json();const messages=parseMessages(body.messages);const result=await routeAndComplete(messages,body.policy||{},resolveMode(body.mode),String(body.sessionId||'default'));if(body.stream){const encoder=new TextEncoder();const stream=new ReadableStream({start(controller){for(const part of [result])controller.enqueue(encoder.encode(`data: ${JSON.stringify(part)}\n\n`));controller.enqueue(encoder.encode('data: [DONE]\n\n'));controller.close();}});return new Response(stream,{headers:{'content-type':'text/event-stream','cache-control':'no-cache'}});}return NextResponse.json(result);}catch(error){return NextResponse.json({error:(error as Error).message},{status:400});}}
